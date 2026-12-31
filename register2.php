@@ -1,6 +1,6 @@
 <?php
 
-require_once DIR . '/includes/init.php';
+require_once __DIR__ . '/includes/init.php';
 
 $validator = new Validator();
 
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'ثبت‌نام';
-require DIR . '/includes/header.php';
+require __DIR__ . '/includes/header.php';
 ?>
 <h1>ثبت‌نام</h1>
 
@@ -151,5 +151,5 @@ require DIR . '/includes/header.php';
     </form>
 <?php endif; ?>
 
-<?php require DIR . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>
 

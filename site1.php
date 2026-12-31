@@ -25,9 +25,9 @@ if (isset($_GET['page']) && is_string($_GET['page'])
 }
 
 
-$file = DIR . '/data/news.json';
-if (!is_dir(DIR . '/data')) {
-    mkdir(DIR . '/data');
+$file = __DIR__ . '/data/news.json';
+if (!is_dir(__DIR__ . '/data')) {
+    mkdir(__DIR__ . '/data');
 }
 if (!file_exists($file)) {
     file_put_contents($file, '[]');
@@ -128,7 +128,7 @@ if ($page === 'add' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         $json = json_encode($all, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
         file_put_contents($file, $json);
-        header('Location: site.php?saved=1');
+        header('Location: site1.php?saved=1');
         exit;
     }
 }
@@ -277,9 +277,9 @@ button { background: #184c78; color: #fff; border: 0; padding: 9px 22px;
 </head>
 <body>
 <nav>
-    <a href="site.php">صفحه اصلی</a>
-    <a href="site.php?page=add">ثبت خبر</a>
-    <a href="site.php?page=register">ثبت‌نام</a>
+    <a href="site1.php">صفحه اصلی</a>
+    <a href="site1.php?page=add">ثبت خبر</a>
+    <a href="site1.php?page=register">ثبت‌نام</a>
 </nav>
 <div class="container">
 
@@ -292,14 +292,14 @@ button { background: #184c78; color: #fff; border: 0; padding: 9px 22px;
     <?php endif; ?>
 
     <div class="cats">
-        <a href="site.php" <?php if ($cat === '') { echo 'class="active"'; } ?>>همه</a>
+        <a href="site1.php" <?php if ($cat === '') { echo 'class="active"'; } ?>>همه</a>
         <?php foreach ($categories as $key => $label): ?>
-            <a href="site.php?cat=<?php echo $key; ?>"
+            <a href="site1.php?cat=<?php echo $key; ?>"
                <?php if ($cat === $key) { echo 'class="active"'; } ?>><?php echo $label; ?></a>
         <?php endforeach; ?>
     </div>
 
-    <form method="get" action="site.php" class="search">
+    <form method="get" action="site1.php" class="search">
         <?php if ($cat !== ''): ?>
             <input type="hidden" name="cat" value="<?php echo htmlspecialchars($cat); ?>">
         <?php endif; ?>
